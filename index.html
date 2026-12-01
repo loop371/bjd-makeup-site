@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>妆师纸条 · BJD 接妆站</title>
+<meta name="description" content="BJD 妆师个人接妆纸条：妆期排期、价目表、作品展示与妆则。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  /* ============ 基础变量（改配色只动这里） ============ */
+  :root{
+    --bg:        #FBF4EE;   /* 页面底色：奶油米 */
+    --bg-soft:   #F7E9E1;   /* 次级米色 */
+    --card:      #FFFFFF;   /* 卡片白 */
+    --pink:      #E5A9AE;   /* 主粉 */
+    --pink-deep: #CE838B;   /* 深粉（按钮/强调） */
+    --pink-soft: #F6D9DB;   /* 浅粉 */
+    --text:      #5A4648;   /* 正文棕粉 */
+    --text-soft: #9A8083;   /* 次要文字 */
+    --line:      #F0DCD6;   /* 分隔线 */
+    --shadow:    0 8px 24px rgba(206,131,139,.12);
+    --radius:    18px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  h1,h2,h3{font-family:"Noto Serif SC",serif;font-weight:700;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+
+  /* ============ 顶部导航 ============ */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,244,238,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:960px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .logo{font-family:"Noto Serif SC",serif;font-size:1.15rem;font-weight:700;color:var(--pink-deep);}
+  .nav-links{display:flex;gap:18px;font-size:.92rem;}
+  .nav-links a{color:var(--text-soft);transition:color .2s;}
+  .nav-links a:hover{color:var(--pink-deep);}
+  @media(max-width:600px){.nav-links{gap:12px;font-size:.82rem;}}
+
+  /* ============ Hero ============ */
+  .hero{padding:64px 0 40px;text-align:center;}
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--pink-soft);color:var(--pink-deep);
+    padding:6px 16px;border-radius:999px;font-size:.85rem;margin-bottom:20px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--pink-deep);display:inline-block;}
+  .hero h1{font-size:2.2rem;letter-spacing:2px;margin-bottom:14px;}
+  .hero p.sub{color:var(--text-soft);max-width:520px;margin:0 auto;font-size:1rem;}
+  .hero .cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:11px 24px;border-radius:999px;font-size:.95rem;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .btn-primary{background:var(--pink-deep);color:#fff;box-shadow:var(--shadow);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--pink);color:var(--pink-deep);background:#fff;}
+  .btn-ghost:hover{background:var(--pink-soft);}
+
+  /* ============ 通用板块 ============ */
+  section{padding:48px 0;}
+  .sec-title{font-size:1.5rem;margin-bottom:8px;text-align:center;}
+  .sec-desc{text-align:center;color:var(--text-soft);font-size:.92rem;margin-bottom:32px;}
+
+  /* ============ 排期 ============ */
+  .status-card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .status-item{text-align:center;}
+  .status-item .num{font-family:"Noto Serif SC",serif;font-size:1.6rem;color:var(--pink-deep);font-weight:700;}
+  .status-item .label{font-size:.85rem;color:var(--text-soft);margin-top:4px;}
+  .status-note{margin-top:18px;text-align:center;font-size:.88rem;color:var(--text-soft);}
+  @media(max-width:600px){.status-card{grid-template-columns:1fr;gap:16px;}}
+
+  /* ============ 价目表 ============ */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .price-card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:24px;display:flex;flex-direction:column;gap:10px;
+  }
+  .price-card h3{font-size:1.1rem;color:var(--pink-deep);}
+  .price-card .price{font-family:"Noto Serif SC",serif;font-size:1.5rem;font-weight:700;}
+  .price-card ul{list-style:none;font-size:.88rem;color:var(--text-soft);display:flex;flex-direction:column;gap:6px;}
+  .price-card ul li::before{content:"·";color:var(--pink);margin-right:6px;}
+  .addon{
+    margin-top:18px;background:var(--bg-soft);border-radius:var(--radius);
+    padding:18px 22px;font-size:.9rem;color:var(--text-soft);
+  }
+  .addon strong{color:var(--text);}
+  @media(max-width:700px){.price-grid{grid-template-columns:1fr;}}
+
+  /* ============ 作品墙 ============ */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .work{
+    aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(135deg,var(--pink-soft),var(--bg-soft));
+    display:flex;align-items:center;justify-content:center;color:var(--pink-deep);
+    font-size:.85rem;border:1px dashed var(--pink);
+  }
+  @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr);}}
+
+  /* ============ 妆则 ============ */
+  .rules{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;}
+  .rules ol{padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:.93rem;}
+  .rules ol li::marker{color:var(--pink-deep);}
+
+  /* ============ 联系 ============ */
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .contact-card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:24px;text-align:center;
+  }
+  .contact-card .chan{font-size:1.05rem;font-weight:600;margin-bottom:6px;}
+  .contact-card .id{color:var(--text-soft);font-size:.88rem;margin-bottom:14px;}
+  @media(max-width:600px){.contact-grid{grid-template-columns:1fr;}}
+
+  footer{padding:32px 0;text-align:center;color:var(--text-soft);font-size:.82rem;border-top:1px solid var(--line);margin-top:24px;}
+</style>
+</head>
+<body>
+
+<!-- ============ 导航 ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">妆师纸条</a>
+    <nav class="nav-links">
+      <a href="#schedule">排期</a>
+      <a href="#price">价目</a>
+      <a href="#works">作品</a>
+      <a href="#rules">妆则</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span>当前状态：下一批排队中</span>
+    <!-- 把下面昵称换成你的妆师名 -->
+    <h1>你的妆师昵称</h1>
+    <p class="sub">这里写一句自我介绍，例如：专注 BJD 日常妆 / 主题妆，慢慢画好每一张脸。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#contact">咨询接单</a>
+      <a class="btn btn-ghost" href="#works">看看作品</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 排期 ============ -->
+<section id="schedule">
+  <div class="wrap">
+    <h2 class="sec-title">妆期排期</h2>
+    <p class="sec-desc">排到后按顺序开工，工作日内完成，节假日顺延。</p>
+    <div class="status-card">
+      <div class="status-item">
+        <div class="num">下一批</div>
+        <div class="label">当前批次</div>
+      </div>
+      <div class="status-item">
+        <div class="num">可接</div>
+        <div class="label">剩余名额（占位）</div>
+      </div>
+      <div class="status-item">
+        <div class="num">35–40</div>
+        <div class="label">工作日内交付</div>
+      </div>
+    </div>
+    <p class="status-note">※ 工作日指周一至周五，法定节假日顺延；进度可在咨询渠道询问。</p>
+  </div>
+</section>
+
+<!-- ============ 价目表 ============ -->
+<section id="price">
+  <div class="wrap">
+    <h2 class="sec-title">价目表</h2>
+    <p class="sec-desc">以下为占位价格，下单前以最新报价为准。</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>基础妆</h3>
+        <div class="price">¥ ___</div>
+        <ul>
+          <li>日常 / 伪素颜</li>
+          <li>基础眉眼神态</li>
+          <li>常规肤色适配</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>主题妆</h3>
+        <div class="price">¥ ___</div>
+        <ul>
+          <li>特殊配色 / 妆造</li>
+          <li>复杂纹样与氛围</li>
+          <li>参考图沟通定制</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>特殊需求</h3>
+        <div class="price">面议</div>
+        <ul>
+          <li>改色 / 开眼等</li>
+          <li>按难度单独报价</li>
+          <li>先沟通再下单</li>
+        </ul>
+      </div>
+    </div>
+    <div class="addon">
+      <strong>加购项（占位）：</strong>睫毛 ___ 元 / 卸甲式清洁 ___ 元 / 其他 ___ 元。运费以快递实际结算为准，到付可咨询。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 作品墙 ============ -->
+<section id="works">
+  <div class="wrap">
+    <h2 class="sec-title">作品展示</h2>
+    <p class="sec-desc">把妆面返图放进 assets 文件夹，替换下方占位块即可。</p>
+    <div class="gallery">
+      <!-- 示例：替换为 <img src="assets/work1.jpg" alt="作品1"> -->
+      <div class="work">作品 1</div>
+      <div class="work">作品 2</div>
+      <div class="work">作品 3</div>
+      <div class="work">作品 4</div>
+      <div class="work">作品 5</div>
+      <div class="work">作品 6</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 妆则 ============ -->
+<section id="rules">
+  <div class="wrap">
+    <h2 class="sec-title">妆则说明</h2>
+    <p class="sec-desc">下单前请仔细阅读，默认已同意以下条款。</p>
+    <div class="rules">
+      <ol>
+        <li>工期：排到后 35–40 个工作日内完成，遇节假日顺延，进度可咨询。</li>
+        <li>下单请提供：头围、肤色、参考图（正面 / 侧面）以及想要的氛围描述。</li>
+        <li>定金 / 尾款规则：占位，例如定金 ___ 元锁排期，收尾款后寄出。</li>
+        <li>修改：开工前可调整方向；妆面完成后小范围微调 ___ 次，大改另计。</li>
+        <li>寄出默认保价包装，运费以快递实际结算为准；到付 / 寄付下单时说明。</li>
+        <li>因个人原因退款：开工前可退定金，开工后定金不退，特此说明。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 联系 ============ -->
+<section id="contact">
+  <div class="wrap">
+    <h2 class="sec-title">联系我</h2>
+    <p class="sec-desc">咨询前可先看作品与妆则，欢迎带参考图来聊。</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="chan">小红书</div>
+        <div class="id">账号 / 主页链接（占位）</div>
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">前往主页</a>
+      </div>
+      <div class="contact-card">
+        <div class="chan">微博</div>
+        <div class="id">账号 / 主页链接（占位）</div>
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">前往主页</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> 你的妆师昵称 · 本站为静态个人接妆纸条，作品与文案版权归本人所有。</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
