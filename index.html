@@ -2,64 +2,102 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<!-- 网页编码，不要动！乱码就是这个的问题 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 适配手机屏幕，不要动 -->
 <title>妆师纸条 · BJD 接妆站</title>
+<!-- 网页标题，浏览器标签上面显示的文字，可以改 -->
 <meta name="description" content="BJD 妆师个人接妆纸条：妆期排期、价目表、作品展示与妆则。">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<!-- 网页简介，搜索引擎看到的，可改 -->
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<!-- 字体文件，不要动，是思源宋体/黑体，页面文字好看的来源 -->
 <style>
-  /* ============ 基础变量（改配色只动这里） ============ */
+  /* ============ 【配色变量区！小白改颜色只改这里！】 ============ */
   :root{
-    --bg:        #FBF4EE;   /* 页面底色：奶油米 */
-    --bg-soft:   #F7E9E1;   /* 次级米色 */
-    --card:      #FFFFFF;   /* 卡片白 */
-    --pink:      #E5A9AE;   /* 主粉 */
-    --pink-deep: #CE838B;   /* 深粉（按钮/强调） */
-    --pink-soft: #F6D9DB;   /* 浅粉 */
-    --text:      #5A4648;   /* 正文棕粉 */
-    --text-soft: #9A8083;   /* 次要文字 */
-    --line:      #F0DCD6;   /* 分隔线 */
-    --shadow:    0 8px 24px rgba(206,131,139,.12);
-    --radius:    18px;
+    --bg:        #F5ECE1;   /* 页面底色：奶油米 */
+    --bg-soft:   #EAD9C8;   /* 次级米色 */
+    --card:      #FFFDFB;   /* 卡片底色（白色卡片） */
+    --brown:     #C9A06A;   /* 主驼棕色 */
+    --brown-deep:#A97B4F;   /* 深棕色（按钮、重点文字） */
+    --brown-soft:#EBD9C2;   /* 浅棕底色 */
+    --red:       #B23A3A;   /* 提醒红字颜色 */
+    --text:      #4F3B2C;   /* 正文文字颜色 */
+    --text-soft: #7A6353;   /* 次要小字颜色 */
+    --line:      #E6D3BE;   /* 分割线颜色 */
+    --shadow:    0 8px 24px rgba(169,123,79,.14); /* 卡片阴影，不用改 */
+    --radius:    18px;     /* 卡片圆角大小，数字越大越圆 */
   }
-
+  /* ============ 深色模式（夜晚模式）配色，🌙按钮切换的颜色 ============ */
+  html.dark{
+    --bg:        #3A3129;
+    --bg-soft:   #4B4036;
+    --card:      #473C32;
+    --brown:     #D4B086;
+    --brown-deep:#E2B887;
+    --brown-soft:#5C4F43;
+    --red:       #E47070;
+    --text:      #F0E7DD;
+    --text-soft: #C9B9A9;
+    --line:      #584C41;
+    --shadow:    0 8px 24px rgba(0,0,0,.25);
+  }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;} /* 页面滚动顺滑，不要动 */
   body{
     font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
     background:var(--bg);
     color:var(--text);
     line-height:1.7;
+    transition: background 0.3s ease, color 0.3s ease;
   }
-  h1,h2,h3{font-family:"Noto Serif SC",serif;font-weight:700;}
-  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:"Noto Serif SC",serif;font-weight:700;} /* 大标题字体 */
+  a{color:inherit;text-decoration:none;} /* 链接默认不显示下划线 */
   img{max-width:100%;display:block;}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px;} /* 内容宽度，页面不会无限拉宽 */
 
-  /* ============ 顶部导航 ============ */
+  /* ============ 顶部导航栏（菜单：排期、价目、妆则这些） ============ */
   header.nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(251,244,238,.9);
+    background:rgba(245,236,225,.92);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
+    transition: background 0.3s ease;
+  }
+  html.dark header.nav{
+    background:rgba(58,49,41,0.92);
   }
   .nav-inner{
     max-width:960px;margin:0 auto;padding:14px 20px;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
   }
-  .logo{font-family:"Noto Serif SC",serif;font-size:1.15rem;font-weight:700;color:var(--pink-deep);}
-  .nav-links{display:flex;gap:18px;font-size:.92rem;}
+  .logo{font-family:"Noto Serif SC",serif;font-size:1.15rem;font-weight:700;color:var(--brown-deep);}
+  .nav-links{display:flex;gap:18px;font-size:.92rem;flex-wrap:wrap;align-items:center;}
   .nav-links a{color:var(--text-soft);transition:color .2s;}
-  .nav-links a:hover{color:var(--pink-deep);}
+  .nav-links a:hover{color:var(--brown-deep);}
+  .theme-btn{
+    width:44px;height:44px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--brown-deep);
+    font-size:1.2rem;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:0.2s;
+  }
+  .theme-btn:hover{background:var(--brown-soft);}
   @media(max-width:600px){.nav-links{gap:12px;font-size:.82rem;}}
 
-  /* ============ Hero ============ */
+  /* ============ 首页头部Hero区域（大标题：揪揪小黑猫的妆则） ============ */
   .hero{padding:64px 0 40px;text-align:center;}
   .hero .badge{
     display:inline-flex;align-items:center;gap:6px;
-    background:var(--pink-soft);color:var(--pink-deep);
+    background:var(--brown-soft);color:var(--brown-deep);
     padding:6px 16px;border-radius:999px;font-size:.85rem;margin-bottom:20px;
   }
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--pink-deep);display:inline-block;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brown-deep);display:inline-block;}
   .hero h1{font-size:2.2rem;letter-spacing:2px;margin-bottom:14px;}
   .hero p.sub{color:var(--text-soft);max-width:520px;margin:0 auto;font-size:1rem;}
   .hero .cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
@@ -67,95 +105,211 @@
     display:inline-block;padding:11px 24px;border-radius:999px;font-size:.95rem;
     transition:transform .15s,box-shadow .15s;
   }
-  .btn-primary{background:var(--pink-deep);color:#fff;box-shadow:var(--shadow);}
+  .btn-primary{background:var(--brown-deep);color:#fff;box-shadow:var(--shadow);}
   .btn-primary:hover{transform:translateY(-2px);}
-  .btn-ghost{border:1px solid var(--pink);color:var(--pink-deep);background:#fff;}
-  .btn-ghost:hover{background:var(--pink-soft);}
+  .btn-ghost{border:1px solid var(--brown);color:var(--brown-deep);background:var(--card);}
+  .btn-ghost:hover{background:var(--brown-soft);}
 
-  /* ============ 通用板块 ============ */
+  /* ============ 通用板块样式：每一块（排期、价目、FAQ）共用 ============ */
   section{padding:48px 0;}
   .sec-title{font-size:1.5rem;margin-bottom:8px;text-align:center;}
   .sec-desc{text-align:center;color:var(--text-soft);font-size:.92rem;margin-bottom:32px;}
 
-  /* ============ 排期 ============ */
+  /* ============ 排期卡片样式 ============ */
   .status-card{
     background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
     padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
   }
   .status-item{text-align:center;}
-  .status-item .num{font-family:"Noto Serif SC",serif;font-size:1.6rem;color:var(--pink-deep);font-weight:700;}
+  .status-item .num{font-family:"Noto Serif SC",serif;font-size:1.6rem;color:var(--brown-deep);font-weight:700;}
   .status-item .label{font-size:.85rem;color:var(--text-soft);margin-top:4px;}
   .status-note{margin-top:18px;text-align:center;font-size:.88rem;color:var(--text-soft);}
   @media(max-width:600px){.status-card{grid-template-columns:1fr;gap:16px;}}
 
-  /* ============ 价目表 ============ */
-  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-  .price-card{
-    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
-    padding:24px;display:flex;flex-direction:column;gap:10px;
+  /* ============ 普通白色卡片样式 ============ */
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;}
+  .block-title{
+    font-family:"Noto Serif SC",serif;font-size:1.1rem;color:var(--brown-deep);
+    font-weight:700;margin-bottom:14px;
   }
-  .price-card h3{font-size:1.1rem;color:var(--pink-deep);}
-  .price-card .price{font-family:"Noto Serif SC",serif;font-size:1.5rem;font-weight:700;}
-  .price-card ul{list-style:none;font-size:.88rem;color:var(--text-soft);display:flex;flex-direction:column;gap:6px;}
-  .price-card ul li::before{content:"·";color:var(--pink);margin-right:6px;}
+  .card + .card{margin-top:20px;}
+
+  /* ============ 接/不接范围双栏布局 ============ */
+  .range-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .range-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;}
+  .range-card h3{font-size:1.05rem;color:var(--brown-deep);margin-bottom:12px;}
+  .range-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9rem;color:var(--text);}
+  .range-card ul li::before{content:"·";color:var(--brown);margin-right:6px;}
+  .range-card.no h3{color:var(--red);}
+  .range-foot{margin-top:10px;font-size:.8rem;color:var(--text-soft);}
+  @media(max-width:700px){.range-grid{grid-template-columns:1fr;}}
+
+  /* ============ 妆则列表 ============ */
+  .notice-list{padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:.93rem;}
+  .notice-list li::marker{color:var(--brown-deep);}
+  .notice-list .red{color:var(--red);font-weight:600;}
+  .agree{
+    margin-top:18px;text-align:center;color:var(--red);font-weight:700;
+    font-family:"Noto Serif SC",serif;letter-spacing:1px;
+  }
+
+  /* ============ 价目表格样式 ============ */
+  .table-wrap{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:center;vertical-align:middle;}
+  th{background:var(--brown-soft);color:var(--brown-deep);font-family:"Noto Serif SC",serif;font-weight:700;}
+  td.left{text-align:left;color:var(--text);}
+  .price-num{font-family:"Noto Serif SC",serif;font-weight:700;color:var(--brown-deep);}
   .addon{
     margin-top:18px;background:var(--bg-soft);border-radius:var(--radius);
-    padding:18px 22px;font-size:.9rem;color:var(--text-soft);
+    padding:18px 22px;font-size:.9rem;color:var(--text);
   }
   .addon strong{color:var(--text);}
-  @media(max-width:700px){.price-grid{grid-template-columns:1fr;}}
 
-  /* ============ 作品墙 ============ */
+  /* ============ 接妆三栏流程（开妆/自由妆/指定cos妆） ============ */
+  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .process-col{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;}
+  .process-col h3{font-size:1.05rem;color:var(--brown-deep);text-align:center;margin-bottom:16px;}
+  .flow{display:flex;flex-direction:column;gap:10px;}
+  .flow-node{
+    background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;font-size:.86rem;text-align:center;color:var(--text);
+  }
+  .flow-node b{display:block;color:var(--text);font-weight:600;}
+  .flow-arrow{text-align:center;color:var(--brown);font-size:.9rem;line-height:1;}
+  .flow-note{margin-top:12px;font-size:.84rem;color:var(--red);text-align:center;line-height:1.6;}
+  .sub-path{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px;}
+  @media(max-width:800px){.process-grid{grid-template-columns:1fr;}}
+
+  /* ============ FAQ搜索+折叠问答板块 ============ */
+  .faq-search{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;}
+  .faq-search input{
+    flex:1;max-width:400px;padding:10px 16px;border:1px solid var(--brown);border-radius:999px;
+    background:var(--card);color:var(--text);outline:none;font-family:inherit;font-size:.95rem;
+  }
+  .faq-cat{margin-bottom:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .faq-cat-title{
+    padding:14px 18px;background:var(--brown-soft);cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;font-weight:600;
+  }
+  .faq-cat-body{display:none;background:var(--card);}
+  .faq-cat.open .faq-cat-body{display:block;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:none;}
+  .faq-q{padding:12px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+  .faq-a{padding:0 18px;max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-a-inner{padding-bottom:14px;}
+  .faq-item.open .faq-a{max-height:800px;}
+  .faq-item.hidden{display:none;}
+
+  /* ============ 投妆问卷二维码区域 ============ */
+  .qr-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0;}
+  .qr-box{
+    width:180px;height:180px;border:1px dashed var(--brown);border-radius:16px;
+    background:linear-gradient(135deg,var(--brown-soft),var(--bg-soft));
+    display:flex;align-items:center;justify-content:center;color:var(--brown-deep);
+    font-size:.85rem;text-align:center;padding:10px;
+  }
+  .qr-box img{width:100%;height:100%;object-fit:cover;border-radius:16px;}
+  .qr-tip{color:var(--text-soft);font-size:.88rem;text-align:center;max-width:420px;}
+
+  /* ============ 进度查询区域样式（输入闲鱼昵称查进度） ============ */
+  .search-bar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .search-bar input{
+    flex:1;max-width:360px;padding:11px 16px;border:1px solid var(--brown);
+    border-radius:999px;background:var(--card);color:var(--text);font-size:.95rem;
+    outline:none;font-family:inherit;
+  }
+  .search-bar input:focus{border-color:var(--brown-deep);}
+  .result-box{margin-top:24px;min-height:60px;}
+  .result-empty{text-align:center;color:var(--text-soft);font-size:.9rem;padding:20px 0;}
+  .result-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+  .result-name{font-family:"Noto Serif SC",serif;font-weight:700;font-size:1.1rem;color:var(--brown-deep);margin-bottom:4px;}
+  .result-stage{font-size:.88rem;color:var(--text-soft);margin-bottom:10px;}
+  .result-stage b{color:var(--red);}
+  .queue-line{font-size:.88rem;color:var(--text-soft);margin-bottom:18px;}
+  .queue-line b{color:var(--brown-deep);}
+  .steps{display:flex;flex-direction:column;gap:16px;}
+  .step-row{display:flex;gap:14px;align-items:flex-start;}
+  .step-dot{
+    flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--brown-soft);color:var(--text-soft);
+    display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;margin-top:2px;
+  }
+  .step-body{flex:1;}
+  .step-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .step-label{font-weight:600;color:var(--text);}
+  .step-state{font-size:.72rem;padding:2px 10px;border-radius:999px;background:var(--brown-soft);color:var(--brown-deep);}
+  .step-desc{font-size:.85rem;color:var(--text);margin-top:4px;line-height:1.6;}
+  .step-row.done .step-dot{background:var(--brown);color:#fff;}
+  .step-row.current .step-dot{background:var(--brown-deep);color:#fff;box-shadow:0 0 0 4px var(--brown-soft);}
+  .step-row.todo{opacity:.85;}
+
+  /* ============ 作品展示网格 ============ */
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
   .work{
     aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;
-    background:linear-gradient(135deg,var(--pink-soft),var(--bg-soft));
-    display:flex;align-items:center;justify-content:center;color:var(--pink-deep);
-    font-size:.85rem;border:1px dashed var(--pink);
+    background:linear-gradient(135deg,var(--brown-soft),var(--bg-soft));
+    display:flex;align-items:center;justify-content:center;color:var(--brown-deep);
+    font-size:.85rem;border:1px dashed var(--brown);
   }
   @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr);}}
 
-  /* ============ 妆则 ============ */
-  .rules{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;}
-  .rules ol{padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:.93rem;}
-  .rules ol li::marker{color:var(--pink-deep);}
-
-  /* ============ 联系 ============ */
+  /* ============ 联系板块卡片（小红书+闲鱼） ============ */
   .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
   .contact-card{
     background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
     padding:24px;text-align:center;
   }
+  .avatar{
+    width:88px;height:88px;border-radius:50%;border:2px solid var(--brown);
+    margin:0 auto 12px;overflow:hidden;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;}
   .contact-card .chan{font-size:1.05rem;font-weight:600;margin-bottom:6px;}
   .contact-card .id{color:var(--text-soft);font-size:.88rem;margin-bottom:14px;}
   @media(max-width:600px){.contact-grid{grid-template-columns:1fr;}}
 
   footer{padding:32px 0;text-align:center;color:var(--text-soft);font-size:.82rem;border-top:1px solid var(--line);margin-top:24px;}
 </style>
+<script>
+  // 暗色模式提前加载，防止打开页面闪一下亮色
+  (function(){
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if(saved === 'dark' || (!saved && prefersDark)){
+      document.documentElement.classList.add('dark');
+    }
+  })();
+</script>
 </head>
 <body>
 
-<!-- ============ 导航 ============ -->
+<!-- ============ 顶部导航菜单 【不要随便删a标签的href="#xxx"，是页面跳转锚点】 ============ -->
 <header class="nav">
   <div class="nav-inner">
-    <a class="logo" href="#top">妆师纸条</a>
+    <a class="logo" href="#top">菜单</a>
     <nav class="nav-links">
       <a href="#schedule">排期</a>
       <a href="#price">价目</a>
-      <a href="#works">作品</a>
       <a href="#rules">妆则</a>
+      <a href="#process">流程</a>
+      <a href="#faq">FAQ</a>
+      <a href="#note">问卷</a>
+      <a href="#status">进度查询</a>
+      <a href="#works">作品</a>
       <a href="#contact">联系</a>
+      <button class="theme-btn" id="themeBtn" aria-label="切换暗色模式">🌙</button>
     </nav>
   </div>
 </header>
 
-<!-- ============ Hero ============ -->
+<!-- ============ 首页头部（标题、简介、两个按钮） ============ -->
 <section class="hero" id="top">
   <div class="wrap">
-    <span class="badge"><span class="dot"></span>当前状态：下一批排队中</span>
-    <!-- 把下面昵称换成你的妆师名 -->
-    <h1>你的妆师昵称</h1>
-    <p class="sub">这里写一句自我介绍，例如：专注 BJD 日常妆 / 主题妆，慢慢画好每一张脸。</p>
+    <!-- 这里【当前状态：普单已接满，2倍钞可接】，接单状态改这里！ -->
+    <span class="badge"><span class="dot"></span>当前状态：普单已接满，2倍钞可接</span>
+    <h1>揪揪小黑猫的妆则</h1>
+    <p class="sub">新手壮士，约妆前请细读妆则、流程与小纸条，感谢喜欢。</p>
     <div class="cta">
       <a class="btn btn-primary" href="#contact">咨询接单</a>
       <a class="btn btn-ghost" href="#works">看看作品</a>
@@ -163,76 +317,274 @@
   </div>
 </section>
 
-<!-- ============ 排期 ============ -->
+<!-- ============ 妆期排期板块【接单批次、工期，改这里！】 ============ -->
 <section id="schedule">
   <div class="wrap">
     <h2 class="sec-title">妆期排期</h2>
-    <p class="sec-desc">排到后按顺序开工，工作日内完成，节假日顺延。</p>
+    <p class="sec-desc">批次按快递收到顺序排</p>
     <div class="status-card">
       <div class="status-item">
-        <div class="num">下一批</div>
-        <div class="label">当前批次</div>
+        <div class="num">余2批</div>
+        <div class="label">每批次预计7个工作日</div>
       </div>
       <div class="status-item">
-        <div class="num">可接</div>
-        <div class="label">剩余名额（占位）</div>
+        <div class="num">钞可接</div>
+        <div class="label">剩余名额</div>
       </div>
       <div class="status-item">
-        <div class="num">35–40</div>
-        <div class="label">工作日内交付</div>
+        <div class="num">30-35个工作日</div>
+        <div class="label">快递收到第二日开始计算</div>
       </div>
     </div>
-    <p class="status-note">※ 工作日指周一至周五，法定节假日顺延；进度可在咨询渠道询问。</p>
+    <p class="status-note">※ 妆期自收到娃头第二天开始计算，如有拖妆情况会补偿；定金尾款转转制，尾款与邮费在定妆前付清，定妆后四天内发出。</p>
   </div>
 </section>
 
-<!-- ============ 价目表 ============ -->
+<!-- ============ 价目表板块【价格、加购项全部在这里修改】 ============ -->
 <section id="price">
   <div class="wrap">
     <h2 class="sec-title">价目表</h2>
-    <p class="sec-desc">以下为占位价格，下单前以最新报价为准。</p>
-    <div class="price-grid">
-      <div class="price-card">
-        <h3>基础妆</h3>
-        <div class="price">¥ ___</div>
-        <ul>
-          <li>日常 / 伪素颜</li>
-          <li>基础眉眼神态</li>
-          <li>常规肤色适配</li>
-        </ul>
-      </div>
-      <div class="price-card">
-        <h3>主题妆</h3>
-        <div class="price">¥ ___</div>
-        <ul>
-          <li>特殊配色 / 妆造</li>
-          <li>复杂纹样与氛围</li>
-          <li>参考图沟通定制</li>
-        </ul>
-      </div>
-      <div class="price-card">
-        <h3>特殊需求</h3>
-        <div class="price">面议</div>
-        <ul>
-          <li>改色 / 开眼等</li>
-          <li>按难度单独报价</li>
-          <li>先沟通再下单</li>
-        </ul>
+    <p class="sec-desc">以下为基础价目，加购项见下方表格。</p>
+
+    <div class="card">
+      <div class="block-title">基础价目（四分、特四、三分、三插六）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>类型</th>
+              <th>价格</th>
+              <th>定金</th>
+              <th>详细描述</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>自由妆</td>
+              <td class="price-num">¥85</td>
+              <td>¥30</td>
+              <td class="left">性别、指定 + 禁忌 = 2，一键出图</td>
+            </tr>
+            <tr>
+              <td>全指定妆 / cos 妆</td>
+              <td class="price-num">¥125</td>
+              <td>¥40</td>
+              <td class="left">性别、风格、指定 + 禁忌 = 6 / 提供电子妆 / 角色参考；草稿 & 线条 & 色粉修改共 3 次</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
-    <div class="addon">
-      <strong>加购项（占位）：</strong>睫毛 ___ 元 / 卸甲式清洁 ___ 元 / 其他 ___ 元。运费以快递实际结算为准，到付可咨询。
+
+    <div class="card">
+      <div class="block-title">加购项</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th>价格</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">擦头（新头会用肥皂水擦洗）</td><td class="price-num">免费</td></tr>
+            <tr><td class="left">点痣 / 点高光 / 闪粉（定妆前都可加）</td><td class="price-num">免费</td></tr>
+            <tr><td class="left">电子妆（全指定 / cos 加购）</td><td class="price-num">¥20</td></tr>
+            <tr><td class="left">夹心眼线（备注颜色）</td><td class="price-num">¥10</td></tr>
+            <tr><td class="left">复杂夹心睫毛 / 白化（备注颜色）</td><td class="price-num">¥20</td></tr>
+            <tr><td class="left">口配</td><td class="price-num">10/1</td></tr>
+            <tr><td class="left">面纹（需要提前问能不能画）</td><td class="price-num">¥5 起</td></tr>
+            <tr><td class="left">卸妆（95 酒精 / 匠域 08 清洗液；有无无法擦净污渍、妆面残留，需加购清洗）</td><td class="price-num">¥20</td></tr>
+            <tr><td class="left">加急（7 日出图）</td><td class="price-num">¥50</td></tr>
+            <tr><td class="left">钞（随时可问）</td><td class="price-num">基础 ×2</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 作品墙 ============ -->
+<!-- ============ 妆则板块【所有规则、不接范围、快递说明改这里】 ============ -->
+<section id="rules">
+  <div class="wrap">
+    <h2 class="sec-title">妆则说明</h2>
+    <p class="sec-desc">下单前请仔细阅读，投妆默认已阅读全部妆则并接受。</p>
+
+    <div class="range-grid">
+      <div class="range-card">
+        <h3>接妆范围</h3>
+        <ul>
+          <li>二次元：四分、特四、三分、三插六</li>
+          <li>材质：树脂、PVC、胶皮头、精磨打印</li>
+          <li>消光妆面</li>
+        </ul>
+      </div>
+      <div class="range-card no">
+        <h3>不接范围</h3>
+        <ul>
+          <li>不接洗白、接生、三次妆、非精磨打印</li>
+          <li>D、ZD混养、争议、仿、鬼子、毛、🦐、🐢</li>
+          <li>如必须，只接生不帮售后。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="block-title">请仔细阅读</div>
+      <ol class="notice-list">
+        <li>新手壮士，无法做到百分百对称，非无尘环境无法做到妆面完全无灰尘，会努力做到妆面正面肉眼无大灰尘。</li>
+        <li>小纸条内容务必尽量清晰精准，每层定妆后只可加深不可减淡；<span class="red">禁发其他壮士的妆图做参考</span>。</li>
+        <li>指定 / 禁忌 / 修改超出部分 <span class="red">+5r/次</span>；描述时请勿用过于抽象的词形容，修改不可超出前期小纸条上确认的指定禁忌范围。</li>
+        <li>寄出请自备盒、面罩（会使用泡沫条打包，如无面罩会裹厚一些），寄回会使用原快递箱，如损坏较大会通知更换。</li>
+        <li>拍照设备为苹果14p，会尽可能还原色彩，但不同设备显示屏仍无法避免色差。</li>
+        <li>好说话讲原则，如有问题请务必及时沟通反馈，有情况尽量提前说明，遇意外情况会尽力解决。</li>
+        <li><span class="red">妆面不喜默认无理由擦花寄回，定金、加急不退，跑单定金不退。</span></li>
+        <li>妆面默认会发布网络平台展示（是否标注娃社型号可在小纸条标注）。</li>
+      </ol>
+      <div class="agree">投妆默认已阅读全部妆则并接受</div>
+    </div>
+
+    <div class="card">
+      <div class="block-title">材料工具</div>
+      <ol class="notice-list">
+        <li>消光：群士消光 B523</li>
+        <li>上色：Pan 粉、史明克、贝碧欧丙烯、高登丙烯</li>
+        <li>卸妆：95 酒精、匠域08洗笔液</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="block-title">快递注意</div>
+      <ol class="notice-list">
+        <li>寄回：<span class="red">默认丰巢顺丰</span>，其他情况请提前告知。</li>
+         <li><span class="red">运费以快递实际结算为准，到付运费可能虚高，回程方式请在小纸条中注明。</span></li>
+        <li>寄出请勿裸寄，建议自备面罩与送妆盒，打包时充足填充缓冲材料。寄出前请自行仔细检查确认娃头状况；若因打包疏漏造成磕碰损伤、或是隐瞒瑕疵，这边概不负责，无法绘制的情况会原样寄回，<span class="red">定金不予退还</span>。</li>
+        <li>如有需要可以一起寄头壳 / 眼珠来，完妆后试看效果。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 接妆流程板块【开妆、自由妆、指定妆步骤文案】 ============ -->
+<section id="process">
+  <div class="wrap">
+    <h2 class="sec-title">接妆流程</h2>
+    <p class="sec-desc">先选开妆方式，再按对应妆型步骤确认。</p>
+    <div class="process-grid">
+      <div class="process-col">
+        <h3>开妆</h3>
+        <div class="sub-path">
+          <div class="flow">
+            <div class="flow-node"><b>抽选</b>规定时间内投递小纸条至水族馆（同时发送素头照片）</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node">收到中选消息转定金</div>
+          </div>
+          <div class="flow">
+            <div class="flow-node"><b>手速</b>成功拍下定金页面</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node">发送小纸条转定金（同时发送素头照片）</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node">在规定时间按要求寄出并告知单号（送妆盒、娃头…）</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node">收到后 24h 内报平安</div>
+      </div>
+
+      <div class="process-col">
+        <h3>自由妆</h3>
+        <div class="flow">
+          <div class="flow-node">小纸条<br>指定 + 禁忌 = 2</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">一键出图确认定妆</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">无误后结尾款</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">四天内寄回</div>
+        </div>
+        <div class="flow-note">
+          注意：默认日常棕色 / 黑色眼线，可能出现夹心 / 彩色眼线 / 面纹等。<br>
+          自由妆不接受以不符合心理预期为由申请退单。
+        </div>
+      </div>
+
+      <div class="process-col">
+        <h3>指定 / cos</h3>
+        <div class="flow">
+          <div class="flow-node">小纸条<br>指定 + 禁忌 = 6 / 电子妆</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">确认草稿（铅笔绘制精确草稿）</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">确认线条（丙烯依据草稿勾线）</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">确认色粉（增加气血、腮红、卧蚕…）</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">确认定妆</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">无误后结尾款</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node">四天内寄回</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ问答板块【常见问题，新增/修改问答在下面js的faqData里】 ============ -->
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec-title">常见问题 FAQ</h2>
+    <p class="sec-desc">可以搜索关键词快速查找答案</p>
+    <div class="card">
+      <div class="faq-search">
+        <input id="faqSearch" placeholder="输入关键词搜索，例如：定金、色差、加急">
+        <a class="btn btn-ghost" id="faqSearchBtn">搜索</a>
+      </div>
+      <div id="faqWrap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 投妆问卷板块【问卷链接、二维码在这里】 ============ -->
+<section id="note">
+  <div class="wrap">
+    <h2 class="sec-title">投妆问卷</h2>
+    <p class="sec-desc">扫码或点击下方链接，填写投妆信息。</p>
+    <div class="card">
+      <div class="qr-wrap">
+        <!-- 这里是二维码占位框，替换图片把src填进去 -->
+        <div class="qr-box">问卷二维码占位<br>（替换 assets/qrcode.png）</div>
+        <!-- href="#" 改成你的问卷链接！ -->
+        <a class="btn btn-primary" href="#" target="_blank" rel="noopener">填写投妆问卷</a>
+        <p class="qr-tip">※ 寄出快递中不需要纸质小纸条，但需要有写明交易平台 id 的便签。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 进度查询板块【客人输入闲鱼昵称查进度】 ============ -->
+<section id="status">
+  <div class="wrap">
+    <h2 class="sec-title">妆面进度查询</h2>
+    <p class="sec-desc">输入投妆时的闲鱼昵称，查询排队批次与当前妆面进度。</p>
+    <div class="card">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="输入闲鱼昵称…" autocomplete="off">
+        <a class="btn btn-primary" id="searchBtn" href="javascript:void(0)">查询</a>
+      </div>
+      <div class="result-box" id="resultBox">
+        <div class="result-empty">输入关键词后点击查询。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 作品展示板块【放妆面返图】 ============ -->
 <section id="works">
   <div class="wrap">
     <h2 class="sec-title">作品展示</h2>
     <p class="sec-desc">把妆面返图放进 assets 文件夹，替换下方占位块即可。</p>
     <div class="gallery">
-      <!-- 示例：替换为 <img src="assets/work1.jpg" alt="作品1"> -->
       <div class="work">作品 1</div>
       <div class="work">作品 2</div>
       <div class="work">作品 3</div>
@@ -243,50 +595,218 @@
   </div>
 </section>
 
-<!-- ============ 妆则 ============ -->
-<section id="rules">
-  <div class="wrap">
-    <h2 class="sec-title">妆则说明</h2>
-    <p class="sec-desc">下单前请仔细阅读，默认已同意以下条款。</p>
-    <div class="rules">
-      <ol>
-        <li>工期：排到后 35–40 个工作日内完成，遇节假日顺延，进度可咨询。</li>
-        <li>下单请提供：头围、肤色、参考图（正面 / 侧面）以及想要的氛围描述。</li>
-        <li>定金 / 尾款规则：占位，例如定金 ___ 元锁排期，收尾款后寄出。</li>
-        <li>修改：开工前可调整方向；妆面完成后小范围微调 ___ 次，大改另计。</li>
-        <li>寄出默认保价包装，运费以快递实际结算为准；到付 / 寄付下单时说明。</li>
-        <li>因个人原因退款：开工前可退定金，开工后定金不退，特此说明。</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 联系 ============ -->
+<!-- ============ 联系板块【小红书、闲鱼卡片 + 新增开妆禁言通知群文字链接！】 ============ -->
 <section id="contact">
   <div class="wrap">
     <h2 class="sec-title">联系我</h2>
     <p class="sec-desc">咨询前可先看作品与妆则，欢迎带参考图来聊。</p>
     <div class="contact-grid">
+      <!-- 小红书卡片 -->
       <div class="contact-card">
+        <div class="avatar">
+          <!-- 头像：<img src="assets/avatar-xhs.png" alt="小红书头像"> -->
+          头像占位
+        </div>
         <div class="chan">小红书</div>
-        <div class="id">账号 / 主页链接（占位）</div>
-        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">前往主页</a>
+        <div class="id">揪揪小黑猫</div>
+        <!-- href里面替换成你的小红书链接 -->
+        <a class="btn btn-ghost" href="https://xhslink.cn/o/5oulZXC2000" target="_blank" rel="noopener">前往主页</a>
       </div>
+      <!-- 闲鱼卡片 -->
       <div class="contact-card">
-        <div class="chan">微博</div>
-        <div class="id">账号 / 主页链接（占位）</div>
-        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">前往主页</a>
+        <div class="avatar">
+          <!-- 头像：<img src="assets/avatar-xianyu.png" alt="闲鱼头像"> -->
+          头像占位
+        </div>
+        <div class="chan">闲鱼 / 其他平台</div>
+        <div class="id">揪揪小黑猫</div>
+        <!-- href里面替换成你的闲鱼链接 -->
+        <a class="btn btn-ghost" href="https://m.tb.cn/h.jKlsW3p?tk=k2fA6iB3oqo" target="_blank" rel="noopener">前往主页</a>
       </div>
     </div>
+    <!-- ========== 【开妆禁言通知群，小白重点！这里改群链接！】 ==========
+    href="这里填你的QQ群加群链接！！微信群不推荐，7天失效！
+    文字已经写好：🔔 开妆通知【禁言群】：点击进群，开妆提前通知，咨询请走闲鱼
+    -->
+    <p style="text-align:center;margin-top:16px;font-size:0.9rem;color:var(--text-soft);">
+      🔔 <strong>开妆通知【禁言群】</strong>：
+      <a href="替换成你的群链接" target="_blank" style="color:var(--brown-deep);">点击进群</a>
+      ，开妆提前通知，咨询请走闲鱼
+    </p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> 你的妆师昵称 · 本站为静态个人接妆纸条，作品与文案版权归本人所有。</div>
+  <div class="wrap">© <span id="year"></span> 揪揪小黑猫 · 本站为个人接妆网站，作品与文案版权归本人所有。</div>
 </footer>
 
 <script>
+  // 自动获取当前年份，不用手动改
   document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-</body>
-</html>
+
+  // ============ 暗色模式切换逻辑（🌙☀按钮） ============
+  const themeBtn = document.getElementById('themeBtn');
+  function updateThemeIcon(){
+    if(document.documentElement.classList.contains('dark')){
+      themeBtn.textContent = '☀';
+    }else{
+      themeBtn.textContent = '🌙';
+    }
+  }
+  updateThemeIcon();
+  themeBtn.onclick = ()=>{
+    document.documentElement.classList.toggle('dark');
+    if(document.documentElement.classList.contains('dark')){
+      localStorage.setItem('theme','dark');
+    }else{
+      localStorage.setItem('theme','light');
+    }
+    updateThemeIcon();
+  }
+
+  /* ============ FAQ问答数据【新增问答全部写在这里！】 ============ */
+  const faqData = [
+    {
+      cat:"关于开妆",
+      items:[
+        {q:"怎么参与开妆？",a:"分为抽选和手速两种方式，以每次开妆通知为准，按要求投递小纸条或者拍下定金链接。",kw:"开妆 抽选 手速"},
+        {q:"开妆会在哪里通知？",a:"一般在小红书主页发布开妆通知，留意主页动态。",kw:"通知 开妆位置"}
+      ]
+    },
+    {
+      cat:"关于排期",
+      items:[
+        {q:"排期是怎么计算的？",a:"收到娃头第二天开始计算工期，每批次预计7个工作日，遇到雨天、突发情况会顺延。",kw:"排期 工期 顺延"},
+        {q:"可以插队吗？",a:"只有钞单可以插队，基础单按照排队顺序依次制作。",kw:"插队 钞单"}
+      ]
+    },
+    {
+      cat:"关于定金与退单",
+      items:[
+        {q:"定金可以退吗？",a:"定金、加急费一旦支付，跑单不予退还，请考虑清楚再下单。",kw:"定金 跑单 退款"},
+        {q:"尾款什么时候付？",a:"色粉阶段确认无误之后收尾款，定妆前结清尾款和回程运费。",kw:"尾款 付款时间"}
+      ]
+    },
+    {
+      cat:"关于妆面与修改",
+      items:[
+        {q:"妆面可以修改几次？",a:"全指定/COS妆草稿、勾线、色粉一共3次免费修改，超出次数每次+5r。自由妆一键出图，无免费修改。",kw:"修改 次数 加钱"},
+        {q:"妆面会有色差吗？",a:"拍摄设备为苹果14p，尽力还原，但不同手机屏幕存在色差，不属于妆面问题。",kw:"色差 屏幕"}
+      ]
+    },
+    {
+      cat:"关于售后",
+      items:[
+        {q:"收到头之后发现磕碰怎么办？",a:"收到请第一时间开箱录完整视频，证明是运输磕碰，凭视频沟通；没有开箱视频无法售后。",kw:"磕碰 售后 开箱视频"},
+        {q:"妆面蹭掉可以补妆吗？",a:"妆面属于消耗品，正常蹭妆不在售后范围内，可以重新送妆。",kw:"蹭妆 补妆 消耗品"}
+      ]
+    },
+    {
+      cat:"关于黑箱",
+      items:[
+        {q:"黑箱是什么？",a:"黑箱为特殊开妆形式，具体规则以当期开妆公告为准。",kw:"黑箱"}
+      ]
+    }
+  ];
+  const faqWrap = document.getElementById('faqWrap');
+  const faqSearchInput = document.getElementById('faqSearch');
+  const faqSearchBtn = document.getElementById('faqSearchBtn');
+  function renderFAQ(list){
+    faqWrap.innerHTML = '';
+    list.forEach(cat=>{
+      const catDom = document.createElement('div');
+      catDom.className = 'faq-cat';
+      catDom.innerHTML = `
+        <div class="faq-cat-title">${cat.cat}<span>+</span></div>
+        <div class="faq-cat-body">
+          ${cat.items.map(it=>`
+            <div class="faq-item" data-kw="${it.kw}">
+              <div class="faq-q">${it.q}<span>+</span></div>
+              <div class="faq-a"><div class="faq-a-inner">${it.a}</div></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      faqWrap.appendChild(catDom);
+      const catTitle = catDom.querySelector('.faq-cat-title');
+      catTitle.onclick = ()=>{
+        catDom.classList.toggle('open');
+        catTitle.querySelector('span').textContent = catDom.classList.contains('open') ? '−' : '+';
+      }
+      catDom.querySelectorAll('.faq-q').forEach(q=>{
+        q.onclick = ()=>{
+          const item = q.closest('.faq-item');
+          item.classList.toggle('open');
+          q.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+        }
+      })
+    })
+  }
+  renderFAQ(faqData);
+  function faqSearch(){
+    const kw = faqSearchInput.value.trim().toLowerCase();
+    if(!kw){
+      renderFAQ(faqData);
+      return;
+    }
+    const newData = faqData.map(cat=>{
+      const filterItems = cat.items.filter(i=>i.q.toLowerCase().includes(kw) || i.a.toLowerCase().includes(kw) || i.kw.toLowerCase().includes(kw));
+      return {...cat, items:filterItems}
+    }).filter(cat=>cat.items.length>0);
+    renderFAQ(newData);
+    document.querySelectorAll('.faq-cat').forEach(c=>c.classList.add('open'));
+  }
+  faqSearchBtn.onclick = faqSearch;
+  faqSearchInput.onkeydown = e=>{if(e.key==='Enter') faqSearch();}
+
+  /* ============ 进度查询订单数据【小白改客人进度全部在这里！】 ============ */
+  const stages = [
+    { key: "queue",   label: "排队中", desc: "已登记订单并排入批次，等待前方批次完成后按顺序开工。" },
+    { key: "digital", label: "电子妆", desc: "按指定需求 / cos 参考出电子妆稿，确认配色与妆感方向（加购项）。" },
+    { key: "draft",   label: "草稿",   desc: "铅笔绘制精确草稿，确定形状、对称。" },
+    { key: "line",    label: "勾线",   desc: "依据草稿勾线，确定线条形状。" },
+    { key: "powder",  label: "色粉",   desc: "铺叠色粉，增加腮红、卧蚕、夹心等层次，确认无误后收尾款。" },
+    { key: "final",   label: "定妆",   desc: "喷消光定妆；定妆后四天内打包寄出，如遇雨天会延期。" },
+    { key: "shipped", label: "已寄出", desc: "已寄回并同步快递单号。" }
+  ];
+  // 订单列表，新增客人就复制一行{}，name是昵称，stage是当前进度key，ahead是前面还有几批
+  const orders = [
+    { name: "揪揪小黑猫", ids: ["揪揪小黑猫"], stage: "queue", ahead: 2 }
+  ];
+  const searchInput = document.getElementById("searchInput");
+  const searchBtn   = document.getElementById("searchBtn");
+  const resultBox   = document.getElementById("resultBox");
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+  function stageLabel(key){
+    const s = stages.find(item => item.key === key);
+    return s ? s.label : key;
+  }
+  function renderResult(order){
+    const idx = stages.findIndex(s => s.key === order.stage);
+    const ahead = Number(order.ahead || 0);
+    const done = order.stage === "shipped";
+    const queueLine = done
+      ? "订单已完成寄出，前方无排队批次。"
+      : `前方还有 <b>${ahead}</b> 个批次（每批次预计需要 7 个工作日），将按顺序开工。`;
+    const steps = stages.map((s, i) => {
+      const cls = i < idx ? "done" : (i === idx ? "current" : "todo");
+      const state = i < idx ? "已完成" : (i === idx ? "进行中" : "待开始");
+      const dot = i < idx ? "✓" : (i + 1);
+      return `
+        <div class="step-row ${cls}">
+          <div class="step-dot">${dot}</div>
+          <div class="step-body">
+            <div class="step-head">
+              <span class="step-label">${s.label}</span>
+              <span class="step-state">${state}</span>
+            </div>
+            <div class="step-desc">${s.desc}</div>
+          </div>
+        </div>`;
+    }).join("");
+    resultBox.innerHTML = `
+      <div class="result-card
